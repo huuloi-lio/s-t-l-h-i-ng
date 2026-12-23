@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: var(--font-sans);
+}
+
+.font-serif-vn {
+  font-family: var(--font-serif);
+}
+
+/* Custom range slider for Cross-Section simulator */
+input[type="range"].vn-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(28, 40, 51, 0.16);
+  outline: none;
+}
+
+input[type="range"].vn-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0f766e;
+  border: 2px solid #faf8f4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].vn-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #0f766e;
+  border: 2px solid #faf8f4;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+/* Subtle speech wave bars shown ONLY when TTS is actively speaking */
+@keyframes voiceBar {
+  0%, 100% { transform: scaleY(0.32); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-wave-bar {
+  transform-origin: center;
+  animation: voiceBar 0.72s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-wave-bar {
+    animation: none;
+    transform: scaleY(0.65);
+  }
+}
+
+/* Eyelid opening effect */
+.eyelid-top,
+.eyelid-bottom {
+  transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease-out;
+}
